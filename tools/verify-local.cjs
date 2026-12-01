@@ -36,7 +36,7 @@ for (const file of schemas) {
 const config = read('contract.json'),
   methods = read('methods.json'),
   host = read('host-methods.json');
-assert.equal(config.packageVersion, '1.0.0');
+assert.equal(config.packageVersion, '1.1.0');
 assert.equal(config.apiVersion, '1.0.0');
 assert.equal(config.status, 'release-preparation');
 assert.equal(config.runtimeImplemented, false);

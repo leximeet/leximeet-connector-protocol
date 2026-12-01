@@ -53,7 +53,7 @@ test('正式归档记录精确提交和17项规范，忽略缓存与个人环境
   fs.writeFileSync(path.join(f.directory, '.env'), 'SYNTHETIC_PRIVATE_SENTINEL=not-a-secret');
   const result = packageRelease(f.directory);
   assert.equal(result.source.commit, f.git('rev-parse', 'HEAD'));
-  assert.equal(result.releaseTag, '1.0.0');
+  assert.equal(result.releaseTag, '1.1.0');
   assert.equal(result.normativeFiles, 17);
   assert.equal(result.artifacts.length, 2);
   assert.equal(verifyRelease(result.directory, f.directory).contractDigest, result.contractDigest);

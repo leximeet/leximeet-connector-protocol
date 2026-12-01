@@ -23,7 +23,7 @@ function validateContract(directory) {
   const lock = read(directory, 'package-lock.json');
   if (
     !/^\d+\.\d+\.\d+$/.test(configuration.packageVersion) ||
-    configuration.apiVersion !== configuration.packageVersion ||
+    configuration.apiVersion !== '1.0.0' ||
     pkg.version !== configuration.packageVersion ||
     lock.version !== pkg.version
   )

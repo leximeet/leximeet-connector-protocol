@@ -66,6 +66,8 @@ if (require.main === module) {
       const target = fixture.schema === 'Request' ? fixture.value.params : fixture.value.result;
       // 缺字段的反例保持缺失，不能因为生成摘要而变成正例。
       if (target && Object.hasOwn(target, 'contractDigest')) target.contractDigest = value.digest;
+      if (target && Object.hasOwn(target, 'contractVersion'))
+        target.contractVersion = configuration.packageVersion;
     }
     fs.writeFileSync(
       path.join(root, 'fixtures/contracts.json'),
